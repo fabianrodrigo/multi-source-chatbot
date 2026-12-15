@@ -49,11 +49,11 @@ T1 → T2 → T3 and T4 (in parallel) → T5 → T6 → T7
 **Depends on:** nothing
 
 - [x] Initialize the git repo
-- [ ] Create `docker-compose` with Chroma (`:8000`) and Neo4j (`:7687`), using persistent volumes
-- [ ] Add `.env.example` with `LLM_BASE_URL`, `LLM_MODEL`, `LLM_CONTEXT_TOKENS`, `EMBEDDINGS_BASE_URL` and `EMBEDDINGS_MODEL`
+- [x] Create `docker-compose` with Chroma (`:8000`) and Neo4j (`:7687`), using persistent volumes
+- [x] Add `.env.example` with `LLM_BASE_URL`, `LLM_MODEL`, `LLM_CONTEXT_TOKENS`, `EMBEDDINGS_BASE_URL` and `EMBEDDINGS_MODEL`
 - [ ] Prepare the Ollama computer, following [ollama.md](./ollama.md): both models, fixed IP and access from the local network only
-- [ ] Write a check script that verifies the LLM is reachable, calls tools correctly and returns embeddings
-- [ ] Pass the check script against the real Ollama server
+- [x] Write a check script that verifies the LLM is reachable, calls tools correctly and returns embeddings
+- [x] Pass the check script against the real Ollama server
 
 **Done when:** both databases start with one command and keep their data after a restart, and the check script passes against the Ollama server.
 

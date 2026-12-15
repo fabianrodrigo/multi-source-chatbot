@@ -2,7 +2,7 @@
 
 Analysis and implementation plan for T1 in [tasks.md](./tasks.md).
 
-**Status:** plan under review. Only the git repo exists; nothing else has been implemented.
+**Status:** implemented and verified on December 15, 2026. The fixed IP, firewall and sleep settings of the Ollama computer are still to be confirmed.
 
 ## Goal
 
@@ -94,26 +94,26 @@ Each service folder is created in its own task. T1 only creates the root files a
 
 - [x] Run `git init` on `main` and add `.gitignore`
 - [x] Commit the existing documents
-- [ ] Add `.gitattributes` to enforce LF line endings
+- [x] Add `.gitattributes` to enforce LF line endings
 
 ### 2. Create the Python workspace
 
-- [ ] Create the root `pyproject.toml` as a `uv` workspace, ready for `services/*`
-- [ ] Add the dependencies of `check_infra.py`: `pydantic-settings`, `langchain-ollama`, `ollama`, the Chroma client and `neo4j`
-- [ ] Add the development dependency: `ruff`
+- [x] Create the root `pyproject.toml` as a `uv` workspace, ready for `services/*`
+- [x] Add the dependencies of `check_infra.py`: `pydantic-settings`, `langchain-ollama`, `ollama`, the Chroma client and `neo4j`
+- [x] Add the development dependency: `ruff`
 
 Each service declares its own dependencies in its own task.
 
 ### 3. Create `docker-compose.yml`
 
-- [ ] Define Chroma and Neo4j Community with pinned versions, named volumes and healthchecks
-- [ ] Publish ports on `127.0.0.1` only
-- [ ] Read the Neo4j password from `.env`
+- [x] Define Chroma and Neo4j Community with pinned versions, named volumes and healthchecks
+- [x] Publish ports on `127.0.0.1` only
+- [x] Read the Neo4j password from `.env`
 
 ### 4. Add configuration
 
-- [ ] Create `.env.example`
-- [ ] Load typed settings in `check_infra.py`, with a clear error when a required variable is missing
+- [x] Create `.env.example`
+- [x] Load typed settings in `check_infra.py`, with a clear error when a required variable is missing
 
 All services share one root `.env`, but each one loads only the variables it needs.
 
@@ -134,12 +134,12 @@ All services share one root `.env`, but each one loads only the variables it nee
 
 The script reports OK or FAIL for each check and exits with an error if any fails.
 
-- [ ] Check that Chroma and Neo4j respond
-- [ ] Check that Ollama responds and has both models
-- [ ] Check that embeddings return vectors of a constant dimension
-- [ ] Check tool calling with two dummy tools, using 5 different prompts per case
-- [ ] Compare results with and without thinking, which Qwen 3.8 enables by default
-- [ ] Report success rate and latency
+- [x] Check that Chroma and Neo4j respond
+- [x] Check that Ollama responds and has both models
+- [x] Check that embeddings return vectors of a constant dimension
+- [x] Check tool calling with two dummy tools, using 5 different prompts per case
+- [x] Compare results with and without thinking, which Qwen 3.8 enables by default
+- [x] Report success rate and latency
 
 | Tool calling case | Expected result |
 |---|---|
@@ -151,8 +151,8 @@ The check passes when at least one mode, with or without thinking, gets 15 out o
 
 ### 6. Document the setup
 
-- [ ] Add requirements, Ollama setup, database startup and verification to the README
-- [ ] Mark the verified T1 items in `tasks.md`
+- [x] Add requirements, Ollama setup, database startup and verification to the README
+- [x] Mark the verified T1 items in `tasks.md`
 
 ## Prerequisites
 
@@ -166,13 +166,13 @@ The check passes when at least one mode, with or without thinking, gets 15 out o
 - [ ] Allow port 11434 in the firewall for the local network only
 - [ ] Reserve a fixed IP in the router
 - [ ] Disable automatic sleep while the chatbot is in use
-- [ ] Check with `ollama ps` that the models fit in GPU memory
+- [x] Check with `ollama ps` that the models fit in GPU memory
 
 Ollama has no authentication by default, so port 11434 must not be forwarded to the internet.
 
 **On this Mac:**
 
-- [ ] Start Docker Desktop
+- [x] Start Docker Desktop
 
 Without access to the Ollama computer, only the databases can be verified.
 

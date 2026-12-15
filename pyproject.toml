@@ -1,0 +1,28 @@
+[project]
+name = "contractor-assistant"
+version = "0.1.0"
+description = "Multi-source chatbot for contractor assignment"
+requires-python = ">=3.12,<3.13"
+# Only what scripts/ needs. Each service declares its own dependencies.
+dependencies = [
+    "chromadb-client>=1.5.9,<2",
+    "langchain-ollama>=1.2,<2",
+    "neo4j>=6.4,<7",
+    "ollama",
+    "pydantic-settings>=2.16,<3",
+]
+
+[dependency-groups]
+dev = ["ruff>=0.17"]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["services/*"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

@@ -73,3 +73,41 @@ Your solution is considered valid if:
 - No manual conditional logic (if/else, keyword matching, etc.)
 - Architecture is modular, extensible, and tools can be added without modifying routing logic
 - The MCP Server handles all actions and uses correct MCP schemas
+
+# Local setup
+
+The plan and progress are in [docs/tasks.md](docs/tasks.md).
+
+## Requirements
+
+- Docker Desktop
+- [uv](https://docs.astral.sh/uv/), which installs the right Python version
+- Ollama with `qwen3.8:27b` and `bge-m3`, on this computer or on another one in the local network
+
+## 1. Prepare Ollama
+
+Follow [docs/ollama.md](docs/ollama.md).
+
+## 2. Configure
+
+```bash
+cp .env.example .env
+```
+
+Fill in the empty values in `.env`: `LLM_BASE_URL`, `EMBEDDINGS_BASE_URL` and `NEO4J_PASSWORD`. Set the password before the first start: Neo4j only applies it when its volume is created.
+
+## 3. Start the databases
+
+```bash
+docker compose up -d --wait
+```
+
+Neo4j Browser is available at http://localhost:7474. `docker compose down` stops the databases and keeps their data; adding `-v` deletes it.
+
+## 4. Check the setup
+
+```bash
+uv run python scripts/check_infra.py
+```
+
+It checks both databases, the embeddings and the LLM's tool calling, with and without thinking. Every check must show `[OK]`. It takes about two minutes.
