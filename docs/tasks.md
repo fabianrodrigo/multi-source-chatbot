@@ -2,15 +2,17 @@
 
 Plan for building the multi-source chatbot described in [readme.md](../readme.md) and running it locally.
 
-**Use case (proposed):** contractor assignment assistant.
+**Use case:** contractor assignment assistant.
 
-**Stack (proposed):** Python, LangGraph, FastAPI, FastMCP, `langchain-mcp-adapters`, Chroma, Neo4j, Docker, Agent Chat UI.
+**Stack:** Python, LangGraph, FastAPI, FastMCP, `langchain-mcp-adapters`, `langchain-ollama`, Chroma, Neo4j, Docker, Agent Chat UI.
 
-**LLM:** self-hosted model running on another computer in the local network. No external AI providers (Claude, OpenAI, etc.).
+**LLM:** `qwen3.8:27b` on Ollama, running on another computer in the local network. No external AI providers.
 
-**Embeddings (proposed):** self-hosted too, with a multilingual model.
+**Embeddings:** `bge-m3` on the same Ollama server.
 
-**Open decisions:** model server (Ollama, LM Studio, vLLM, etc.), its address, the LLM and the embeddings model. The LLM must support tool calling, since T5 depends on it.
+**Language:** English for code, docs and sample data.
+
+**Data:** fictional sample data.
 
 ## Architecture
 
@@ -46,13 +48,14 @@ T1 → T2 → T3 and T4 (in parallel) → T5 → T6 → T7
 
 **Depends on:** nothing
 
-- [ ] Initialize the git repo and folder structure
+- [x] Initialize the git repo
 - [ ] Create `docker-compose` with Chroma (`:8000`) and Neo4j (`:7687`), using persistent volumes
-- [ ] Add `.env.example` with `LLM_BASE_URL`, `LLM_MODEL`, `EMBEDDINGS_BASE_URL` and `EMBEDDINGS_MODEL`
-- [ ] Configure the model server to accept connections from the local network only
+- [ ] Add `.env.example` with `LLM_BASE_URL`, `LLM_MODEL`, `LLM_CONTEXT_TOKENS`, `EMBEDDINGS_BASE_URL` and `EMBEDDINGS_MODEL`
+- [ ] Prepare the Ollama computer, following [ollama.md](./ollama.md): both models, fixed IP and access from the local network only
 - [ ] Write a check script that verifies the LLM is reachable, calls tools correctly and returns embeddings
+- [ ] Pass the check script against the real Ollama server
 
-**Done when:** both databases start with one command and keep their data after a restart, and the check script passes against the LLM server.
+**Done when:** both databases start with one command and keep their data after a restart, and the check script passes against the Ollama server.
 
 ## T2. Build the Knowledge API (`:8001`)
 
@@ -60,7 +63,7 @@ T1 → T2 → T3 and T4 (in parallel) → T5 → T6 → T7
 
 - [ ] Define the graph schema: contractor, skill, project, client
 - [ ] Implement ingestion
-  - Chunk, embed and load text into Chroma
+  - Chunk, embed with `bge-m3` and load text into Chroma, using cosine distance
   - Load entities and relationships into Neo4j, received as structured JSON alongside the source
 - [ ] Implement CRUD for `/sources` (`POST`, `GET`, `PUT`, `DELETE`), synced across both databases by `source_id`
 - [ ] Add endpoints to modify entities and relationships, used by the MCP Server
@@ -103,7 +106,8 @@ T1 → T2 → T3 and T4 (in parallel) → T5 → T6 → T7
 - [ ] Discover MCP tools dynamically
 - [ ] Delegate routing to LLM tool calling, with no manual routing
 - [ ] Support mixed requests, such as "assign the best available electrician": query first, then act
-- [ ] Add conversation memory
+- [ ] Add conversation memory, limited to the model's context size
+- [ ] Show a clear message when the Ollama server is unavailable or times out
 - [ ] Serve the HTTP API with `langgraph dev`
 
 **Done when:** it informs, acts or does both as requested, and uses a new MCP tool without changes to its code.
