@@ -172,14 +172,17 @@ def check_tool_calling_mode(settings: Settings, thinking: bool) -> tuple[bool, s
 
     errors = []
     latencies = []
-    for prompt, expected_tool, expected_args in TOOL_CASES:
+    total = len(TOOL_CASES)
+    for number, (prompt, expected_tool, expected_args) in enumerate(TOOL_CASES, start=1):
         start = time.perf_counter()
         response = model.invoke([("system", SYSTEM_PROMPT), ("human", prompt)])
         latencies.append(time.perf_counter() - start)
-        if error := tool_call_error(response.tool_calls, expected_tool, expected_args):
+        error = tool_call_error(response.tool_calls, expected_tool, expected_args)
+        if error:
             errors.append(f"\n       - {prompt!r}: {error}")
+        result = "wrong" if error else "ok"
+        print(f"         {number}/{total} {result} {latencies[-1]:.1f}s  {prompt}", flush=True)
 
-    total = len(TOOL_CASES)
     summary = (
         f"{total - len(errors)}/{total} correct, "
         f"average {sum(latencies) / total:.1f}s, slowest {max(latencies):.1f}s"
@@ -192,6 +195,7 @@ def check_tool_calling(settings: Settings) -> str:
     passed = False
     lines = []
     for label, thinking in (("without thinking", False), ("with thinking", True)):
+        print(f"[....] Tool calling {label}", flush=True)
         mode_passed, detail = check_tool_calling_mode(settings, thinking)
         passed = passed or mode_passed
         lines.append(f"\n       {label}: {detail}")
