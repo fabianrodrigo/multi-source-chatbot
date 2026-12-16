@@ -1,0 +1,24 @@
+[project]
+name = "mcp-server"
+version = "0.1.0"
+description = "Executes the actions of the assistant, through the Knowledge API"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    # Version 4 needs mcp 2, which langchain-mcp-adapters does not support.
+    "fastmcp>=3.4,<4",
+    "httpx",
+    "pydantic-settings>=2.16,<3",
+    "uvicorn",
+]
+
+[dependency-groups]
+dev = ["knowledge-api", "langchain-mcp-adapters", "test-support"]
+
+[build-system]
+requires = ["uv_build>=0.9.10,<0.10"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib -p test_support.plugin"
+pythonpath = ["tests"]

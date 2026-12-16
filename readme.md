@@ -156,14 +156,33 @@ curl -s http://localhost:2024/runs/wait \
   -d '{"assistant_id": "informational", "input": {"question": "Who has the Welding skill?"}}'
 ```
 
+## 8. Execute actions
+
+With the Knowledge API running, start the MCP Server in another terminal:
+
+```bash
+uv run --package mcp-server uvicorn mcp_server.main:create_app --factory --port 8002
+```
+
+And try an action. It does not need Ollama:
+
+```bash
+curl -s http://localhost:8002/mcp \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json, text/event-stream' \
+  -d '{"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "assign_contractor", "arguments": {"contractor": "Emma Wilson", "project": "Harbor Bridge"}}}'
+```
+
+The other actions are `update_project_status` and `report_incident`. They are described in [docs/t4-mcp-server.md](docs/t4-mcp-server.md).
+
 # Tests
 
 The tests use Playwright to call each service over HTTP. They start temporary databases in Docker, so they never touch your data.
 
 ```bash
-cd services/knowledge-api    # or services/agent
+cd services/knowledge-api    # or services/agent, or services/mcp-server
 uv run --package knowledge-api pytest                  # with an imitated Ollama
 uv run --package knowledge-api pytest --ollama real    # with the Ollama server in .env
 ```
 
-In `services/agent`, use `--package agent`. There, `--ollama real` evaluates the answers of the real model to the sample questions.
+In the other folders, use `--package agent` or `--package mcp-server`. In `services/agent`, `--ollama real` evaluates the answers of the real model to the sample questions.

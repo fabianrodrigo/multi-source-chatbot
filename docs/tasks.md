@@ -95,13 +95,13 @@ T1 → T2 → T3 and T4 (in parallel) → T5 → T6 → T7
 
 **Depends on:** T2
 
-- [ ] Set up the FastMCP server over HTTP
-- [ ] Implement the action tools
+- [x] Set up the FastMCP server over HTTP
+- [x] Implement the action tools
   - `assign_contractor`: assign a contractor to a project
   - `update_project_status`: change the status of a project
   - `report_incident`: record an incident
-- [ ] Define typed schemas, validation and clear errors
-- [ ] Route all writes through the Knowledge API
+- [x] Define typed schemas, validation and clear errors
+- [x] Route all writes through the Knowledge API
 
 **Done when:** the tools work from MCP Inspector, without the agent.
 

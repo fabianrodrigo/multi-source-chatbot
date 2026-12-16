@@ -2,7 +2,7 @@
 
 Analysis and implementation plan for T4 in [tasks.md](./tasks.md).
 
-**Status:** waiting for approval.
+**Status:** implemented and verified on December 16, 2026.
 
 ## Goal
 
@@ -91,10 +91,12 @@ services/mcp-server/
 │   ├── main.py                   # creates the server and registers the tools
 │   ├── config.py                 # settings from the root .env
 │   ├── errors.py
+│   ├── models.py                 # contractors and projects, and how to find them by name
 │   ├── tools/                    # one file per tool: schema and steps
 │   │   ├── assign_contractor.py
 │   │   ├── update_project_status.py
-│   │   └── report_incident.py
+│   │   ├── report_incident.py
+│   │   └── parameters.py         # parameters shared by several tools
 │   ├── rules/
 │   │   └── assignment_rules.py   # the conditions, without HTTP or MCP
 │   └── clients/
@@ -115,16 +117,20 @@ curl -s http://localhost:8002/mcp \
   -d '{"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "assign_contractor", "arguments": {"contractor": "Emma Wilson", "project": "Harbor Bridge"}}}'
 ```
 
-It can also be tried from the browser with MCP Inspector: `npx @modelcontextprotocol/inspector`.
+It can also be tried with MCP Inspector, from the browser with `npx @modelcontextprotocol/inspector`, or from the terminal:
+
+```bash
+npx @modelcontextprotocol/inspector --cli http://localhost:8002/mcp --transport http --method tools/list
+```
 
 ## Implementation steps
 
-- [ ] 1. Create the service, its configuration and the Knowledge API client
-- [ ] 2. Implement the assignment rules and `assign_contractor`
-- [ ] 3. Implement `update_project_status`
-- [ ] 4. Implement `report_incident`
-- [ ] 5. Try the tools from MCP Inspector
-- [ ] 6. Document how to start and try the service in the README
+- [x] 1. Create the service, its configuration and the Knowledge API client
+- [x] 2. Implement the assignment rules and `assign_contractor`
+- [x] 3. Implement `update_project_status`
+- [x] 4. Implement `report_incident`
+- [x] 5. Try the tools from MCP Inspector
+- [x] 6. Document how to start and try the service in the README
 
 Each step includes its tests.
 
@@ -161,7 +167,7 @@ Playwright calls the MCP Server over HTTP. The server uses a real Knowledge API 
 - Removing a contractor from a project. It is a good candidate for T7, which tests adding a new tool without changing the agent.
 - Approvals by the operations manager and inspections by the safety manager. The server does not know who is asking.
 
-## Decisions to approve
+## Approved decisions
 
 1. **The server enforces the assignment rules**, instead of trusting the model.
 2. **A high severity incident puts the project on hold** automatically.
