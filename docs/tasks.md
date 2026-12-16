@@ -91,6 +91,8 @@ T1 → T2 → T3 and T4 (in parallel) → T5 → T6 → T7
 
 ## T4. Build the MCP Server (`:8002`)
 
+**Detailed plan:** [t4-mcp-server.md](./t4-mcp-server.md)
+
 **Depends on:** T2
 
 - [ ] Set up the FastMCP server over HTTP
