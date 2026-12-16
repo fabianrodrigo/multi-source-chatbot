@@ -22,7 +22,7 @@ A document plus the structured facts it contains:
 {
   "title": "Riverside Tower contract",
   "text": "# Riverside Tower\n\nAll electrical work requires...",
-  "entities": [
+  "nodes": [
     {"type": "Project", "name": "Riverside Tower", "properties": {"status": "active"}},
     {"type": "Skill", "name": "Electrical"}
   ],
@@ -38,16 +38,18 @@ A document plus the structured facts it contains:
 
 - The text is Markdown or plain text. PDF and Word files are out of scope.
 - Facts are written by hand, not extracted by an LLM, so they are predictable. Automatic extraction is optional in `tasks.md`.
-- `entities` and `relationships` may be empty, for example in a general policy.
+- `nodes` and `relationships` may be empty, for example in a general policy.
 
 ## Graph schema
+
+Contractors, skills, projects, clients and incidents are the **nodes** of the graph. **Relationships** connect them.
 
 ```
 (Contractor)-[:HAS_SKILL]->(Skill)<-[:REQUIRES_SKILL]-(Project)-[:BELONGS_TO]->(Client)
 (Contractor)-[:ASSIGNED_TO]->(Project)<-[:AFFECTS]-(Incident)
 ```
 
-| Entity | Properties besides `name` |
+| Node | Properties besides `name` |
 |---|---|
 | Contractor | `available`, `hourly_rate`, `certified_until` |
 | Skill | none |
@@ -56,23 +58,23 @@ A document plus the structured facts it contains:
 | Incident | `description`, `severity` (`low`, `medium`, `high`), `reported_at` |
 
 - `Incident` is needed by the `report_incident` action in T4.
-- Each entity is identified by its type and normalized name, so "Maria Lopez" and "maria lopez" are the same contractor. Two contractors with the same name are not supported.
+- Each node is identified by its type and normalized name, so "Maria Lopez" and "maria lopez" are the same contractor. Two contractors with the same name are not supported.
 - Only these types and properties are accepted. Anything else returns a validation error.
 
 ## Who owns each fact
 
 A fact can come from several sources, or from an action. Deleting a document must not delete facts that something else still supports.
 
-Each entity and relationship keeps a list of its origins: source IDs, or `action` when the MCP Server wrote it.
+Each node and relationship keeps a list of its origins: source IDs, or `action` when the MCP Server wrote it.
 
 | Event | Result |
 |---|---|
 | A source is created | Its ID is added to its facts |
 | A source is deleted | Its ID is removed, and facts without any origin left are deleted |
 | A source is updated | Facts that are no longer in it are treated as deleted from it |
-| An action assigns a contractor | `action` is added to the relationship and both entities, so they survive source changes |
+| An action assigns a contractor | `action` is added to the relationship and both nodes, so they survive source changes |
 
-`Project.status` and `Contractor.available` change during daily operation. A source only sets them when it creates the entity; after that, only the entity endpoints change them. Otherwise, reloading a document would undo an action.
+`Project.status` and `Contractor.available` change during daily operation. A source only sets them when it creates the node; after that, only the node endpoints change them. Otherwise, reloading a document would undo an action.
 
 ## Endpoints
 
@@ -83,10 +85,10 @@ Each entity and relationship keeps a list of its origins: source IDs, or `action
 | `GET` | `/sources/{id}` | Get a full source |
 | `PUT` | `/sources/{id}` | Create or replace a source with a known ID |
 | `DELETE` | `/sources/{id}` | Delete a source |
-| `PUT` | `/entities/{type}/{name}` | Create an entity or update its properties |
-| `DELETE` | `/entities/{type}/{name}` | Delete an entity and its relationships |
-| `PUT` | `/relationships` | Create a relationship between existing entities |
-| `DELETE` | `/relationships` | Delete a relationship |
+| `PUT` | `/graph/nodes/{type}/{name}` | Create a node or update its properties |
+| `DELETE` | `/graph/nodes/{type}/{name}` | Delete a node and its relationships |
+| `PUT` | `/graph/relationships` | Create a relationship between existing nodes |
+| `DELETE` | `/graph/relationships` | Delete a relationship |
 | `GET` | `/graph` | Nodes and relationships as JSON, with a type filter and a limit |
 | `GET` | `/health` | Status of Neo4j, Chroma and Ollama |
 
@@ -137,20 +139,20 @@ All fictional, in English, in `data/`:
 │   ├── src/knowledge_api/
 │   │   ├── main.py               # creates the application and registers the endpoints
 │   │   ├── config.py             # settings from the root .env
-│   │   ├── api/                  # HTTP endpoints
-│   │   │   ├── sources.py
-│   │   │   ├── entities.py
-│   │   │   ├── relationships.py
-│   │   │   ├── graph.py
-│   │   │   └── health.py
-│   │   ├── models/               # data types and validation
-│   │   │   ├── graph.py          # entity and relationship types
-│   │   │   └── source.py         # source requests and responses
-│   │   ├── services/             # logic that combines both stores
+│   │   ├── routes/                   # HTTP endpoints
+│   │   │   ├── source_routes.py
+│   │   │   ├── node_routes.py        # contractors, skills, projects, clients, incidents
+│   │   │   ├── relationship_routes.py
+│   │   │   ├── graph_routes.py
+│   │   │   └── health_routes.py
+│   │   ├── models/                   # data types and validation
+│   │   │   ├── graph_models.py       # node and relationship types
+│   │   │   └── source_models.py      # source requests and responses
+│   │   ├── services/                 # logic that combines both stores
 │   │   │   └── source_service.py
-│   │   └── stores/               # database access
-│   │       ├── graph_store.py    # Neo4j
-│   │       └── vector_store.py   # splitting, embeddings and Chroma
+│   │   └── stores/                   # database access
+│   │       ├── graph_store.py        # Neo4j
+│   │       └── vector_store.py       # splitting, embeddings and Chroma
 │   └── tests/                    # same folders as src/knowledge_api
 ├── data/                         # sample documents and facts
 └── scripts/seed.py
@@ -160,17 +162,17 @@ Each folder has one responsibility:
 
 | Folder | Does | Does not |
 |---|---|---|
-| `api/` | Receives requests and returns responses and HTTP errors | Query the databases directly |
+| `routes/` | Receives requests and returns responses and HTTP errors | Query the databases directly |
 | `services/` | Keeps both databases in sync when a source changes | Know about HTTP |
 | `stores/` | Reads and writes one database each | Know about the other database |
 | `models/` | Defines the data and its validation | Depend on the other folders |
 
-Calls go in one direction: `api` → `services` → `stores`. Operations that only use Neo4j, such as entities, relationships and the graph, go from `api` to `stores`, because a service would add nothing.
+Calls go in one direction: `routes` → `services` → `stores`. Operations that only use Neo4j, such as nodes, relationships and the graph, go from `routes` to `stores`, because a service would add nothing.
 
 ## Implementation steps
 
 - [ ] 1. Create the service, its configuration and `/health`
-- [ ] 2. Define the graph types, constraints and entity and relationship endpoints
+- [ ] 2. Define the graph types, constraints and node and relationship endpoints
 - [ ] 3. Implement text splitting, embeddings and Chroma storage
 - [ ] 4. Implement `/sources`, with fact ownership and synchronization
 - [ ] 5. Implement `GET /graph`
@@ -187,7 +189,7 @@ Tests use temporary Neo4j and Chroma containers, so they never touch development
 2. Deleting a source keeps the facts supported by another source or by an action.
 3. Updating a source does not revert a project status changed by an action.
 4. If Chroma or Ollama fails midway, the source is reported as incomplete and repeating the request fixes it.
-5. Unknown types, properties or entities return a clear error.
+5. Unknown types, properties or nodes return a clear error.
 6. With the real services, the seed script runs twice without duplicates, and a search in Chroma for "working at heights" returns the safety manual.
 
 ## Risks
@@ -203,5 +205,5 @@ Tests use temporary Neo4j and Chroma containers, so they never touch development
 
 1. **Facts are written by hand** in each source, instead of extracted by the LLM.
 2. **Only Markdown and plain text**, without PDF or Word.
-3. **Names identify entities**, so two contractors cannot share a name.
+3. **Names identify nodes**, so two contractors cannot share a name.
 4. **Actions win over documents** for project status and contractor availability.

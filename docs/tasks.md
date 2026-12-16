@@ -68,7 +68,7 @@ T1 → T2 → T3 and T4 (in parallel) → T5 → T6 → T7
   - Chunk, embed with `bge-m3` and load text into Chroma, using cosine distance
   - Load entities and relationships into Neo4j, received as structured JSON alongside the source
 - [ ] Implement CRUD for `/sources` (`POST`, `GET`, `PUT`, `DELETE`), synced across both databases by `source_id`
-- [ ] Add endpoints to modify entities and relationships, used by the MCP Server
+- [ ] Add endpoints to modify graph nodes and relationships, used by the MCP Server
 - [ ] Expose `GET /graph` to return nodes and relationships as JSON
 - [ ] Write a seed script with sample data
   - Documents: policies, contracts and safety manuals
