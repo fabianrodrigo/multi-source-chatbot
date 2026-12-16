@@ -1,0 +1,335 @@
+{
+  "title": "Contractor Directory",
+  "nodes": [
+    {
+      "type": "Contractor",
+      "name": "Maria Lopez",
+      "properties": {
+        "available": true,
+        "hourly_rate": 62,
+        "certified_until": "2027-09-30"
+      }
+    },
+    {
+      "type": "Contractor",
+      "name": "John Smith",
+      "properties": {
+        "available": true,
+        "hourly_rate": 55,
+        "certified_until": "2027-03-15"
+      }
+    },
+    {
+      "type": "Contractor",
+      "name": "Ana Torres",
+      "properties": {
+        "available": false,
+        "hourly_rate": 58,
+        "certified_until": "2027-06-30"
+      }
+    },
+    {
+      "type": "Contractor",
+      "name": "David Chen",
+      "properties": {
+        "available": true,
+        "hourly_rate": 50,
+        "certified_until": "2026-11-30"
+      }
+    },
+    {
+      "type": "Contractor",
+      "name": "Peter Novak",
+      "properties": {
+        "available": true,
+        "hourly_rate": 48,
+        "certified_until": "2028-01-31"
+      }
+    },
+    {
+      "type": "Contractor",
+      "name": "Aisha Khan",
+      "properties": {
+        "available": true,
+        "hourly_rate": 65,
+        "certified_until": "2027-12-31"
+      }
+    },
+    {
+      "type": "Contractor",
+      "name": "Lucas Silva",
+      "properties": {
+        "available": false,
+        "hourly_rate": 52,
+        "certified_until": "2027-08-31"
+      }
+    },
+    {
+      "type": "Contractor",
+      "name": "Emma Wilson",
+      "properties": {
+        "available": true,
+        "hourly_rate": 57,
+        "certified_until": "2027-05-31"
+      }
+    },
+    {
+      "type": "Contractor",
+      "name": "Omar Haddad",
+      "properties": {
+        "available": true,
+        "hourly_rate": 45,
+        "certified_until": "2027-10-31"
+      }
+    },
+    {
+      "type": "Contractor",
+      "name": "Sofia Rossi",
+      "properties": {
+        "available": true,
+        "hourly_rate": 60,
+        "certified_until": "2028-02-28"
+      }
+    },
+    {
+      "type": "Skill",
+      "name": "Carpentry",
+      "properties": {}
+    },
+    {
+      "type": "Skill",
+      "name": "Electrical",
+      "properties": {}
+    },
+    {
+      "type": "Skill",
+      "name": "HVAC",
+      "properties": {}
+    },
+    {
+      "type": "Skill",
+      "name": "Painting",
+      "properties": {}
+    },
+    {
+      "type": "Skill",
+      "name": "Plumbing",
+      "properties": {}
+    },
+    {
+      "type": "Skill",
+      "name": "Roofing",
+      "properties": {}
+    },
+    {
+      "type": "Skill",
+      "name": "Scaffolding",
+      "properties": {}
+    },
+    {
+      "type": "Skill",
+      "name": "Welding",
+      "properties": {}
+    }
+  ],
+  "relationships": [
+    {
+      "type": "HAS_SKILL",
+      "from": {
+        "type": "Contractor",
+        "name": "Maria Lopez"
+      },
+      "to": {
+        "type": "Skill",
+        "name": "Electrical"
+      }
+    },
+    {
+      "type": "HAS_SKILL",
+      "from": {
+        "type": "Contractor",
+        "name": "Maria Lopez"
+      },
+      "to": {
+        "type": "Skill",
+        "name": "HVAC"
+      }
+    },
+    {
+      "type": "HAS_SKILL",
+      "from": {
+        "type": "Contractor",
+        "name": "John Smith"
+      },
+      "to": {
+        "type": "Skill",
+        "name": "Welding"
+      }
+    },
+    {
+      "type": "HAS_SKILL",
+      "from": {
+        "type": "Contractor",
+        "name": "John Smith"
+      },
+      "to": {
+        "type": "Skill",
+        "name": "Scaffolding"
+      }
+    },
+    {
+      "type": "HAS_SKILL",
+      "from": {
+        "type": "Contractor",
+        "name": "Ana Torres"
+      },
+      "to": {
+        "type": "Skill",
+        "name": "Electrical"
+      }
+    },
+    {
+      "type": "HAS_SKILL",
+      "from": {
+        "type": "Contractor",
+        "name": "David Chen"
+      },
+      "to": {
+        "type": "Skill",
+        "name": "Electrical"
+      }
+    },
+    {
+      "type": "HAS_SKILL",
+      "from": {
+        "type": "Contractor",
+        "name": "David Chen"
+      },
+      "to": {
+        "type": "Skill",
+        "name": "Plumbing"
+      }
+    },
+    {
+      "type": "HAS_SKILL",
+      "from": {
+        "type": "Contractor",
+        "name": "Peter Novak"
+      },
+      "to": {
+        "type": "Skill",
+        "name": "Scaffolding"
+      }
+    },
+    {
+      "type": "HAS_SKILL",
+      "from": {
+        "type": "Contractor",
+        "name": "Peter Novak"
+      },
+      "to": {
+        "type": "Skill",
+        "name": "Painting"
+      }
+    },
+    {
+      "type": "HAS_SKILL",
+      "from": {
+        "type": "Contractor",
+        "name": "Aisha Khan"
+      },
+      "to": {
+        "type": "Skill",
+        "name": "HVAC"
+      }
+    },
+    {
+      "type": "HAS_SKILL",
+      "from": {
+        "type": "Contractor",
+        "name": "Aisha Khan"
+      },
+      "to": {
+        "type": "Skill",
+        "name": "Plumbing"
+      }
+    },
+    {
+      "type": "HAS_SKILL",
+      "from": {
+        "type": "Contractor",
+        "name": "Lucas Silva"
+      },
+      "to": {
+        "type": "Skill",
+        "name": "Carpentry"
+      }
+    },
+    {
+      "type": "HAS_SKILL",
+      "from": {
+        "type": "Contractor",
+        "name": "Lucas Silva"
+      },
+      "to": {
+        "type": "Skill",
+        "name": "Roofing"
+      }
+    },
+    {
+      "type": "HAS_SKILL",
+      "from": {
+        "type": "Contractor",
+        "name": "Emma Wilson"
+      },
+      "to": {
+        "type": "Skill",
+        "name": "Welding"
+      }
+    },
+    {
+      "type": "HAS_SKILL",
+      "from": {
+        "type": "Contractor",
+        "name": "Omar Haddad"
+      },
+      "to": {
+        "type": "Skill",
+        "name": "Painting"
+      }
+    },
+    {
+      "type": "HAS_SKILL",
+      "from": {
+        "type": "Contractor",
+        "name": "Omar Haddad"
+      },
+      "to": {
+        "type": "Skill",
+        "name": "Carpentry"
+      }
+    },
+    {
+      "type": "HAS_SKILL",
+      "from": {
+        "type": "Contractor",
+        "name": "Sofia Rossi"
+      },
+      "to": {
+        "type": "Skill",
+        "name": "Plumbing"
+      }
+    },
+    {
+      "type": "HAS_SKILL",
+      "from": {
+        "type": "Contractor",
+        "name": "Sofia Rossi"
+      },
+      "to": {
+        "type": "Skill",
+        "name": "Roofing"
+      }
+    }
+  ]
+}

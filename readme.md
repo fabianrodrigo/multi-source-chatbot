@@ -111,3 +111,32 @@ uv run python scripts/check_infra.py
 ```
 
 It checks both databases, the embeddings and the LLM's tool calling, with and without thinking. Every check must show `[OK]`. It takes about two minutes.
+
+## 5. Start the Knowledge API
+
+```bash
+uv sync --all-packages
+uv run --package knowledge-api uvicorn knowledge_api.main:create_app --factory --port 8001 --reload
+```
+
+Open http://localhost:8001/docs to try every endpoint from the browser, and http://localhost:8001/health to check its dependencies.
+
+## 6. Load the sample data
+
+With the API running, in another terminal:
+
+```bash
+uv run python scripts/seed.py
+```
+
+The data and some questions to test are described in [data/README.md](data/README.md).
+
+# Tests
+
+The Knowledge API tests use Playwright to call every endpoint. They start temporary databases in Docker, so they never touch your data.
+
+```bash
+cd services/knowledge-api
+uv run --package knowledge-api pytest                  # with an imitated Ollama
+uv run --package knowledge-api pytest --ollama real    # with the Ollama server in .env
+```

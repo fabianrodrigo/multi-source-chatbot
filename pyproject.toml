@@ -6,6 +6,7 @@ requires-python = ">=3.12,<3.13"
 # Only what scripts/ needs. Each service declares its own dependencies.
 dependencies = [
     "chromadb-client>=1.5.9,<2",
+    "httpx>=0.29.0",
     "langchain-ollama>=1.2,<2",
     "neo4j>=6.4,<7",
     "ollama",
@@ -23,6 +24,7 @@ members = ["services/*"]
 
 [tool.ruff]
 line-length = 100
+src = ["services/*/src", "services/*/tests"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]

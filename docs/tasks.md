@@ -63,14 +63,14 @@ T1 → T2 → T3 and T4 (in parallel) → T5 → T6 → T7
 
 **Depends on:** T1
 
-- [ ] Define the graph schema: contractor, skill, project, client, incident
-- [ ] Implement ingestion
+- [x] Define the graph schema: contractor, skill, project, client, incident
+- [x] Implement ingestion
   - Chunk, embed with `bge-m3` and load text into Chroma, using cosine distance
   - Load entities and relationships into Neo4j, received as structured JSON alongside the source
-- [ ] Implement CRUD for `/sources` (`POST`, `GET`, `PUT`, `DELETE`), synced across both databases by `source_id`
-- [ ] Add endpoints to modify graph nodes and relationships, used by the MCP Server
-- [ ] Expose `GET /graph` to return nodes and relationships as JSON
-- [ ] Write a seed script with sample data
+- [x] Implement CRUD for `/sources` (`POST`, `GET`, `PUT`, `DELETE`), synced across both databases by `source_id`
+- [x] Add endpoints to modify graph nodes and relationships, used by the MCP Server
+- [x] Expose `GET /graph` to return nodes and relationships as JSON
+- [x] Write a seed script with sample data
   - Documents: policies, contracts and safety manuals
   - Graph: contractors, skills, projects and clients consistent with those documents
 

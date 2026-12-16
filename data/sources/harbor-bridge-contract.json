@@ -1,0 +1,28 @@
+{
+  "title": "Harbor Bridge Contract",
+  "nodes": [
+    {
+      "type": "Project",
+      "name": "Harbor Bridge",
+      "properties": {}
+    },
+    {
+      "type": "Client",
+      "name": "City of Lakeview",
+      "properties": {}
+    }
+  ],
+  "relationships": [
+    {
+      "type": "BELONGS_TO",
+      "from": {
+        "type": "Project",
+        "name": "Harbor Bridge"
+      },
+      "to": {
+        "type": "Client",
+        "name": "City of Lakeview"
+      }
+    }
+  ]
+}

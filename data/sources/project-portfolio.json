@@ -1,0 +1,429 @@
+{
+  "title": "Project Portfolio",
+  "nodes": [
+    {
+      "type": "Project",
+      "name": "Riverside Tower",
+      "properties": {
+        "status": "planned",
+        "location": "Boston",
+        "start_date": "2027-02-01"
+      }
+    },
+    {
+      "type": "Project",
+      "name": "Central Mall",
+      "properties": {
+        "status": "active",
+        "location": "Boston",
+        "start_date": "2026-09-01"
+      }
+    },
+    {
+      "type": "Project",
+      "name": "Harbor Bridge",
+      "properties": {
+        "status": "active",
+        "location": "Lakeview",
+        "start_date": "2026-10-05"
+      }
+    },
+    {
+      "type": "Project",
+      "name": "Hillside School",
+      "properties": {
+        "status": "on_hold",
+        "location": "Lakeview",
+        "start_date": "2026-08-17"
+      }
+    },
+    {
+      "type": "Project",
+      "name": "Lakeside Clinic",
+      "properties": {
+        "status": "active",
+        "location": "Springfield",
+        "start_date": "2026-11-02"
+      }
+    },
+    {
+      "type": "Project",
+      "name": "Sunset Warehouse",
+      "properties": {
+        "status": "completed",
+        "location": "Springfield",
+        "start_date": "2025-03-03"
+      }
+    },
+    {
+      "type": "Client",
+      "name": "Northwind Properties",
+      "properties": {
+        "industry": "Real estate"
+      }
+    },
+    {
+      "type": "Client",
+      "name": "City of Lakeview",
+      "properties": {
+        "industry": "Government"
+      }
+    },
+    {
+      "type": "Client",
+      "name": "Meridian Health",
+      "properties": {
+        "industry": "Healthcare"
+      }
+    },
+    {
+      "type": "Client",
+      "name": "Atlas Logistics",
+      "properties": {
+        "industry": "Logistics"
+      }
+    },
+    {
+      "type": "Skill",
+      "name": "Carpentry",
+      "properties": {}
+    },
+    {
+      "type": "Skill",
+      "name": "Electrical",
+      "properties": {}
+    },
+    {
+      "type": "Skill",
+      "name": "HVAC",
+      "properties": {}
+    },
+    {
+      "type": "Skill",
+      "name": "Painting",
+      "properties": {}
+    },
+    {
+      "type": "Skill",
+      "name": "Plumbing",
+      "properties": {}
+    },
+    {
+      "type": "Skill",
+      "name": "Roofing",
+      "properties": {}
+    },
+    {
+      "type": "Skill",
+      "name": "Scaffolding",
+      "properties": {}
+    },
+    {
+      "type": "Skill",
+      "name": "Welding",
+      "properties": {}
+    },
+    {
+      "type": "Contractor",
+      "name": "Ana Torres",
+      "properties": {}
+    },
+    {
+      "type": "Contractor",
+      "name": "John Smith",
+      "properties": {}
+    },
+    {
+      "type": "Contractor",
+      "name": "Lucas Silva",
+      "properties": {}
+    },
+    {
+      "type": "Contractor",
+      "name": "Omar Haddad",
+      "properties": {}
+    },
+    {
+      "type": "Contractor",
+      "name": "Sofia Rossi",
+      "properties": {}
+    }
+  ],
+  "relationships": [
+    {
+      "type": "BELONGS_TO",
+      "from": {
+        "type": "Project",
+        "name": "Riverside Tower"
+      },
+      "to": {
+        "type": "Client",
+        "name": "Northwind Properties"
+      }
+    },
+    {
+      "type": "BELONGS_TO",
+      "from": {
+        "type": "Project",
+        "name": "Central Mall"
+      },
+      "to": {
+        "type": "Client",
+        "name": "Northwind Properties"
+      }
+    },
+    {
+      "type": "BELONGS_TO",
+      "from": {
+        "type": "Project",
+        "name": "Harbor Bridge"
+      },
+      "to": {
+        "type": "Client",
+        "name": "City of Lakeview"
+      }
+    },
+    {
+      "type": "BELONGS_TO",
+      "from": {
+        "type": "Project",
+        "name": "Hillside School"
+      },
+      "to": {
+        "type": "Client",
+        "name": "City of Lakeview"
+      }
+    },
+    {
+      "type": "BELONGS_TO",
+      "from": {
+        "type": "Project",
+        "name": "Lakeside Clinic"
+      },
+      "to": {
+        "type": "Client",
+        "name": "Meridian Health"
+      }
+    },
+    {
+      "type": "BELONGS_TO",
+      "from": {
+        "type": "Project",
+        "name": "Sunset Warehouse"
+      },
+      "to": {
+        "type": "Client",
+        "name": "Atlas Logistics"
+      }
+    },
+    {
+      "type": "REQUIRES_SKILL",
+      "from": {
+        "type": "Project",
+        "name": "Riverside Tower"
+      },
+      "to": {
+        "type": "Skill",
+        "name": "Electrical"
+      }
+    },
+    {
+      "type": "REQUIRES_SKILL",
+      "from": {
+        "type": "Project",
+        "name": "Riverside Tower"
+      },
+      "to": {
+        "type": "Skill",
+        "name": "HVAC"
+      }
+    },
+    {
+      "type": "REQUIRES_SKILL",
+      "from": {
+        "type": "Project",
+        "name": "Riverside Tower"
+      },
+      "to": {
+        "type": "Skill",
+        "name": "Scaffolding"
+      }
+    },
+    {
+      "type": "REQUIRES_SKILL",
+      "from": {
+        "type": "Project",
+        "name": "Central Mall"
+      },
+      "to": {
+        "type": "Skill",
+        "name": "Carpentry"
+      }
+    },
+    {
+      "type": "REQUIRES_SKILL",
+      "from": {
+        "type": "Project",
+        "name": "Central Mall"
+      },
+      "to": {
+        "type": "Skill",
+        "name": "Painting"
+      }
+    },
+    {
+      "type": "REQUIRES_SKILL",
+      "from": {
+        "type": "Project",
+        "name": "Harbor Bridge"
+      },
+      "to": {
+        "type": "Skill",
+        "name": "Welding"
+      }
+    },
+    {
+      "type": "REQUIRES_SKILL",
+      "from": {
+        "type": "Project",
+        "name": "Harbor Bridge"
+      },
+      "to": {
+        "type": "Skill",
+        "name": "Painting"
+      }
+    },
+    {
+      "type": "REQUIRES_SKILL",
+      "from": {
+        "type": "Project",
+        "name": "Hillside School"
+      },
+      "to": {
+        "type": "Skill",
+        "name": "Roofing"
+      }
+    },
+    {
+      "type": "REQUIRES_SKILL",
+      "from": {
+        "type": "Project",
+        "name": "Hillside School"
+      },
+      "to": {
+        "type": "Skill",
+        "name": "Carpentry"
+      }
+    },
+    {
+      "type": "REQUIRES_SKILL",
+      "from": {
+        "type": "Project",
+        "name": "Lakeside Clinic"
+      },
+      "to": {
+        "type": "Skill",
+        "name": "Plumbing"
+      }
+    },
+    {
+      "type": "REQUIRES_SKILL",
+      "from": {
+        "type": "Project",
+        "name": "Lakeside Clinic"
+      },
+      "to": {
+        "type": "Skill",
+        "name": "Electrical"
+      }
+    },
+    {
+      "type": "REQUIRES_SKILL",
+      "from": {
+        "type": "Project",
+        "name": "Sunset Warehouse"
+      },
+      "to": {
+        "type": "Skill",
+        "name": "Electrical"
+      }
+    },
+    {
+      "type": "REQUIRES_SKILL",
+      "from": {
+        "type": "Project",
+        "name": "Sunset Warehouse"
+      },
+      "to": {
+        "type": "Skill",
+        "name": "Roofing"
+      }
+    },
+    {
+      "type": "ASSIGNED_TO",
+      "from": {
+        "type": "Contractor",
+        "name": "Omar Haddad"
+      },
+      "to": {
+        "type": "Project",
+        "name": "Central Mall"
+      }
+    },
+    {
+      "type": "ASSIGNED_TO",
+      "from": {
+        "type": "Contractor",
+        "name": "Lucas Silva"
+      },
+      "to": {
+        "type": "Project",
+        "name": "Central Mall"
+      }
+    },
+    {
+      "type": "ASSIGNED_TO",
+      "from": {
+        "type": "Contractor",
+        "name": "John Smith"
+      },
+      "to": {
+        "type": "Project",
+        "name": "Harbor Bridge"
+      }
+    },
+    {
+      "type": "ASSIGNED_TO",
+      "from": {
+        "type": "Contractor",
+        "name": "Lucas Silva"
+      },
+      "to": {
+        "type": "Project",
+        "name": "Hillside School"
+      }
+    },
+    {
+      "type": "ASSIGNED_TO",
+      "from": {
+        "type": "Contractor",
+        "name": "Ana Torres"
+      },
+      "to": {
+        "type": "Project",
+        "name": "Lakeside Clinic"
+      }
+    },
+    {
+      "type": "ASSIGNED_TO",
+      "from": {
+        "type": "Contractor",
+        "name": "Sofia Rossi"
+      },
+      "to": {
+        "type": "Project",
+        "name": "Lakeside Clinic"
+      }
+    }
+  ]
+}

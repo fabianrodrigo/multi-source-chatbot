@@ -1,0 +1,21 @@
+{
+  "title": "Safety Manual",
+  "nodes": [
+    {
+      "type": "Skill",
+      "name": "Scaffolding",
+      "properties": {}
+    },
+    {
+      "type": "Skill",
+      "name": "Electrical",
+      "properties": {}
+    },
+    {
+      "type": "Skill",
+      "name": "Welding",
+      "properties": {}
+    }
+  ],
+  "relationships": []
+}

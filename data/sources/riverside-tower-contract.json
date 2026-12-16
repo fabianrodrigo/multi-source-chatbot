@@ -1,0 +1,28 @@
+{
+  "title": "Riverside Tower Contract",
+  "nodes": [
+    {
+      "type": "Project",
+      "name": "Riverside Tower",
+      "properties": {}
+    },
+    {
+      "type": "Client",
+      "name": "Northwind Properties",
+      "properties": {}
+    }
+  ],
+  "relationships": [
+    {
+      "type": "BELONGS_TO",
+      "from": {
+        "type": "Project",
+        "name": "Riverside Tower"
+      },
+      "to": {
+        "type": "Client",
+        "name": "Northwind Properties"
+      }
+    }
+  ]
+}

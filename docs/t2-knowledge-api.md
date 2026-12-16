@@ -2,7 +2,7 @@
 
 Analysis and implementation plan for T2 in [tasks.md](./tasks.md).
 
-**Status:** plan under review. Nothing has been implemented.
+**Status:** implemented. All tests pass with an imitated Ollama; the run against the real Ollama server is pending.
 
 ## Goal
 
@@ -74,7 +74,12 @@ Each node and relationship keeps a list of its origins: source IDs, or `action` 
 | A source is updated | Facts that are no longer in it are treated as deleted from it |
 | An action assigns a contractor | `action` is added to the relationship and both nodes, so they survive source changes |
 
-`Project.status` and `Contractor.available` change during daily operation. A source only sets them when it creates the node; after that, only the node endpoints change them. Otherwise, reloading a document would undo an action.
+`Project.status` and `Contractor.available` change during daily operation. A source only sets them when they have no value yet; after that, only the node endpoints change them. Otherwise, reloading a document would undo an action.
+
+Two limits of this design:
+
+- Reloading a document creates again the nodes and relationships it lists, even if an action deleted them.
+- A property removed from a document keeps its last value until it is changed or set to null.
 
 ## Endpoints
 
@@ -153,7 +158,9 @@ All fictional, in English, in `data/`:
 │   │   └── stores/                   # database access
 │   │       ├── graph_store.py        # Neo4j
 │   │       └── vector_store.py       # splitting, embeddings and Chroma
-│   └── tests/                    # same folders as src/knowledge_api
+│   └── tests/
+│       ├── routes/                   # Playwright tests for every endpoint
+│       └── services/                 # failures between both databases
 ├── data/                         # sample documents and facts
 └── scripts/seed.py
 ```
@@ -171,19 +178,19 @@ Calls go in one direction: `routes` → `services` → `stores`. Operations that
 
 ## Implementation steps
 
-- [ ] 1. Create the service, its configuration and `/health`
-- [ ] 2. Define the graph types, constraints and node and relationship endpoints
-- [ ] 3. Implement text splitting, embeddings and Chroma storage
-- [ ] 4. Implement `/sources`, with fact ownership and synchronization
-- [ ] 5. Implement `GET /graph`
-- [ ] 6. Write the sample data and the seed script
-- [ ] 7. Document how to start and try the service in the README
+- [x] 1. Create the service, its configuration and `/health`
+- [x] 2. Define the graph types, constraints and node and relationship endpoints
+- [x] 3. Implement text splitting, embeddings and Chroma storage
+- [x] 4. Implement `/sources`, with fact ownership and synchronization
+- [x] 5. Implement `GET /graph`
+- [x] 6. Write the sample data and the seed script
+- [x] 7. Document how to start and try the service in the README
 
 Each step includes its tests.
 
 ## Verification
 
-Tests use temporary Neo4j and Chroma containers, so they never touch development data, and fake embeddings, so they do not need Ollama.
+Playwright calls every endpoint of the running API. Tests use temporary Neo4j and Chroma containers, so they never touch development data. By default they imitate Ollama; `--ollama real` uses the server in `.env`.
 
 1. Creating, updating and deleting a source is reflected in both databases.
 2. Deleting a source keeps the facts supported by another source or by an action.
@@ -201,7 +208,7 @@ Tests use temporary Neo4j and Chroma containers, so they never touch development
 | **Cypher injection** | Types come from a fixed list, and values are always sent as parameters |
 | **Other programs write to the databases directly** | By design, only this API writes. The subgraph in T3 uses read-only queries. |
 
-## Decisions to review
+## Approved decisions
 
 1. **Facts are written by hand** in each source, instead of extracted by the LLM.
 2. **Only Markdown and plain text**, without PDF or Word.
