@@ -20,11 +20,15 @@ dev = ["ruff>=0.17"]
 package = false
 
 [tool.uv.workspace]
-members = ["services/*"]
+members = ["services/*", "testing"]
+
+[tool.uv.sources]
+knowledge-api = { workspace = true }
+test-support = { workspace = true }
 
 [tool.ruff]
 line-length = 100
-src = ["services/*/src", "services/*/tests"]
+src = ["services/*/src", "services/*/tests", "testing/src"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]

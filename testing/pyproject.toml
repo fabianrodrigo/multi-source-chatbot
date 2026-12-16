@@ -1,0 +1,17 @@
+[project]
+name = "test-support"
+version = "0.1.0"
+description = "Temporary databases, an imitated Ollama and servers for the tests of every service"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "chromadb-client>=1.5.9,<2",
+    "neo4j>=6.4,<7",
+    "pytest",
+    "pytest-playwright",
+    "python-dotenv",
+    "testcontainers",
+]
+
+[build-system]
+requires = ["uv_build>=0.9.10,<0.10"]
+build-backend = "uv_build"

@@ -15,7 +15,7 @@ def test_get_returns_503_when_the_model_is_missing(api, fake_ollama, monkeypatch
     response = api.get("/health")
 
     assert response.status == 503
-    assert "fake-embeddings" in response.json()["ollama"]
+    assert "fake-model" in response.json()["ollama"]
     assert response.json()["neo4j"] == "ok"
 
 

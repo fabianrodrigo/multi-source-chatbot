@@ -169,15 +169,8 @@ def test_nothing_is_saved_when_ollama_fails(api, fake_ollama):
 
 
 @pytest.mark.real_ollama
-def test_embeddings_find_text_by_meaning(api, chroma, settings):
-    from langchain_ollama import OllamaEmbeddings
-
+def test_embeddings_find_text_by_meaning(api, search):
     api.put("/sources/safety", data=source(text="Use a harness above two meters."))
     api.put("/sources/payment", data=source(text="Invoices are paid within thirty days."))
 
-    model = OllamaEmbeddings(base_url=settings.embeddings_base_url, model=settings.embeddings_model)
-    result = chroma.get_collection("documents", embedding_function=None).query(
-        query_embeddings=[model.embed_query("working at heights")], n_results=1
-    )
-
-    assert result["metadatas"][0][0]["source_id"] == "safety"
+    assert search("working at heights", 1) == ["safety"]

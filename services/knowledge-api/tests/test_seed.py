@@ -18,12 +18,12 @@ def seed(api_url: str) -> str:
     ).stdout
 
 
-def test_seeding_twice_does_not_create_duplicates(api, api_url, chroma):
-    assert seed(api_url).count("created") == 8
+def test_seeding_twice_does_not_create_duplicates(api, knowledge_api_url, chroma):
+    assert seed(knowledge_api_url).count("created") == 8
     graph = api.get("/graph").json()
     chunks = chroma.get_collection("documents", embedding_function=None).count()
 
-    assert seed(api_url).count("updated") == 8
+    assert seed(knowledge_api_url).count("updated") == 8
 
     assert api.get("/graph").json() == graph
     assert chroma.get_collection("documents", embedding_function=None).count() == chunks
@@ -37,14 +37,7 @@ def test_seeding_twice_does_not_create_duplicates(api, api_url, chroma):
 
 
 @pytest.mark.real_ollama
-def test_the_sample_documents_can_be_found_by_meaning(api, api_url, chroma, settings):
-    from langchain_ollama import OllamaEmbeddings
+def test_the_sample_documents_can_be_found_by_meaning(api, knowledge_api_url, search):
+    seed(knowledge_api_url)
 
-    seed(api_url)
-    model = OllamaEmbeddings(base_url=settings.embeddings_base_url, model=settings.embeddings_model)
-
-    result = chroma.get_collection("documents", embedding_function=None).query(
-        query_embeddings=[model.embed_query("working at heights")], n_results=3
-    )
-
-    assert "safety-manual" in [item["source_id"] for item in result["metadatas"][0]]
+    assert "safety-manual" in search("working at heights", 3)

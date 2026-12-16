@@ -1,0 +1,6 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "informational": "./src/agent/server.py:informational"
+  }
+}

@@ -131,12 +131,39 @@ uv run python scripts/seed.py
 
 The data and some questions to test are described in [data/README.md](data/README.md).
 
-# Tests
+## 7. Ask questions
 
-The Knowledge API tests use Playwright to call every endpoint. They start temporary databases in Docker, so they never touch your data.
+With the databases running and the sample data loaded:
 
 ```bash
-cd services/knowledge-api
+uv run --package agent python scripts/ask.py "Who can lead the facade work on Riverside Tower?"
+```
+
+Add `--details` to see the passages found, the query written by the model and the time of each step.
+
+The same questions can be sent over HTTP. Start the server:
+
+```bash
+cd services/agent
+uv run --package agent langgraph dev --no-browser
+```
+
+And send a question from another terminal:
+
+```bash
+curl -s http://localhost:2024/runs/wait \
+  -H 'Content-Type: application/json' \
+  -d '{"assistant_id": "informational", "input": {"question": "Who has the Welding skill?"}}'
+```
+
+# Tests
+
+The tests use Playwright to call each service over HTTP. They start temporary databases in Docker, so they never touch your data.
+
+```bash
+cd services/knowledge-api    # or services/agent
 uv run --package knowledge-api pytest                  # with an imitated Ollama
 uv run --package knowledge-api pytest --ollama real    # with the Ollama server in .env
 ```
+
+In `services/agent`, use `--package agent`. There, `--ollama real` evaluates the answers of the real model to the sample questions.
