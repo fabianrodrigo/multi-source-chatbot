@@ -2,7 +2,7 @@
 
 Analysis and implementation plan for T2 in [tasks.md](./tasks.md).
 
-**Status:** implemented. All tests pass with an imitated Ollama; the run against the real Ollama server is pending.
+**Status:** implemented and verified on December 16, 2026, with an imitated Ollama and with the real server.
 
 ## Goal
 
