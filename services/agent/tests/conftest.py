@@ -1,3 +1,4 @@
+import json
 import os
 import subprocess
 import sys
@@ -67,6 +68,8 @@ def sample_data(empty_databases: None, knowledge_api_url: str) -> None:
 class Script:
     """Decides what the imitated model replies, and shows what it received."""
 
+    INCOMPLETE = "incomplete"  # As a query, it makes the model reply with unfinished JSON
+
     def __init__(self, ollama: FakeOllama) -> None:
         self.queries = ["RETURN null AS nothing LIMIT 0"]
         self.answer = "Imitated answer [1]."
@@ -76,7 +79,8 @@ class Script:
     def _reply(self, messages: list[Message]) -> str:
         if not _writes_query(messages):
             return self.answer
-        return self.queries.pop(0) if len(self.queries) > 1 else self.queries[0]
+        query = self.queries.pop(0) if len(self.queries) > 1 else self.queries[0]
+        return json.dumps({"query": query}) if query != self.INCOMPLETE else '{"query": "MATCH (c'
 
     @property
     def query_requests(self) -> list[list[Message]]:

@@ -30,6 +30,16 @@ QUESTIONS = {
         ["Maria Lopez"],
         [],
     ),
+    "certification expired after the start": (
+        "Who can do the electrical work at Lakeside Clinic? Reply only with names.",
+        ["Maria Lopez"],
+        ["David Chen"],
+    ),
+    "tie": (
+        "Which client has the most projects?",
+        ["Northwind Properties", "City of Lakeview"],
+        [],
+    ),
     "missing information": ("What is the parental leave policy?", ["not available"], []),
 }
 

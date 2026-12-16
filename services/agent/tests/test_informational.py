@@ -55,12 +55,19 @@ def test_the_model_knows_the_skills_and_the_date(ask, script):
     assert "Today is '2026-12-16'" in prompt
 
 
-def test_queries_inside_a_code_block_are_accepted(ask, script):
-    script.queries = [f"```cypher\n{WELDERS}\n```"]
+def test_an_incomplete_query_is_requested_again(ask, script):
+    script.queries = [script.INCOMPLETE, WELDERS]
 
     ask("Who has the Welding skill?")
 
+    assert "too long" in script.query_requests[1][-1]["content"]
     assert "John Smith" in script.answer_prompt
+
+
+def test_the_length_of_every_reply_is_limited(ask, script):
+    ask("Who has the Welding skill?")
+
+    assert [options["num_predict"] for options in script.ollama.chat_options] == [1000, 1000]
 
 
 @pytest.mark.parametrize(
@@ -94,7 +101,7 @@ def test_a_rejected_query_is_corrected(ask, script):
     ask("Who has the Welding skill?")
 
     assert len(script.query_requests) == 2
-    assert "Neo4j rejected the query" in script.query_requests[1][-1]["content"]
+    assert "The query failed" in script.query_requests[1][-1]["content"]
     assert "John Smith" in script.answer_prompt
 
 

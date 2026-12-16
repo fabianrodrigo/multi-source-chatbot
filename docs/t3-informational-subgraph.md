@@ -2,7 +2,7 @@
 
 Analysis and implementation plan for T3 in [tasks.md](./tasks.md).
 
-**Status:** implemented. The tests pass with an imitated model; the evaluation with the real Qwen is pending.
+**Status:** implemented, with one known problem. The tests pass with an imitated model, and the evaluation with the real Qwen got 21 out of 24.
 
 ## Goal
 
@@ -57,6 +57,7 @@ If the second attempt fails, the answer uses only the documents and says that th
 
 ## Writing the answer
 
+- Start with the direct answer, in less than 120 words.
 - Use only the retrieved passages and facts. If the information is missing, say so instead of guessing.
 - Apply the rules in the documents to the facts in the graph.
 - Cite each source with its number, such as [1]. The knowledge graph is one more source.
@@ -107,13 +108,14 @@ Or over HTTP, with `langgraph dev` on port 2024, the same server that the chat U
 
 ## Implementation steps
 
-- [ ] 1. Check with the sample questions that Qwen writes correct Cypher (moved to the end, because the Ollama server was off)
+- [x] 1. Check with the sample questions that Qwen writes correct Cypher (moved to the end, because the Ollama server was off)
 - [x] 2. Create the service and its configuration
 - [x] 3. Implement the read-only access to Chroma and Neo4j
 - [x] 4. Implement the three steps and connect them
 - [x] 5. Write `scripts/ask.py` and `langgraph.json`
 - [x] 6. Write the tests and the evaluation
 - [x] 7. Document how to use it in the README
+- [ ] 8. Fix the known problem below and pass the whole evaluation
 
 ## Verification
 
@@ -133,16 +135,34 @@ Or over HTTP, with `langgraph dev` on port 2024, the same server that the chat U
 | Who can lead the facade work on Riverside Tower? | John Smith and Peter Novak |
 | Can David Chen be assigned to Riverside Tower? | No, because his certification expired |
 | Who is the best electrician for Riverside Tower? | Maria Lopez |
+| Who can do the electrical work at Lakeside Clinic? | Maria Lopez, and not David Chen, whose certification expired |
+| Which client has the most projects? | Northwind Properties and City of Lakeview, which are tied |
 | What is the parental leave policy? | That the information is not available |
 
-Each question runs 3 times, because answers can vary. The goal is 18 out of 18. The evaluation uses a fixed date, December 16, 2026, so the expected answers do not change over time.
+Each question runs 3 times, because answers can vary. The goal is 24 out of 24. The evaluation uses a fixed date, December 16, 2026, so the expected answers do not change over time.
+
+### Results on December 16, 2026
+
+| Question | Correct |
+|---|---|
+| Lakeside Clinic | 0 of 3 |
+| The other seven | 21 of 21 |
+
+**Known problem:** for Lakeside Clinic, the query returns the right facts, but the answer starts with the names of all the contractors, and only checks their skills and certifications afterwards. The probable cause is that Qwen runs without thinking and must give the conclusion first. The next step is to try thinking only in `write_answer`, and measure the extra time.
+
+The checks look for names in the answer, so they do not detect every reasoning mistake. For example, the facade answers mention John Smith, but recommend only Peter Novak.
+
+### What the evaluation changed
+
+- Qwen could repeat a query forever. It now replies with JSON in a fixed format, and every reply has a length limit.
+- Queries about candidates always start from every contractor. Before, some returned only those already assigned.
 
 ## Risks
 
 | Risk | Mitigation |
 |---|---|
 | **Qwen writes a valid query that returns the wrong facts.** It is the main risk, because nothing fails visibly. | Step 1 measures it before building. If it is not reliable, use fixed queries whose parameters are chosen by Qwen. |
-| **Slow answers.** Each question needs two model calls in sequence. | Measure each step. The expected time is 10 to 20 seconds. |
+| **Slow answers.** Each question needs two model calls in sequence. | Each step was measured: answers take between 11 and 32 seconds. |
 | **A document contains instructions for the model.** | Treat it as data, and keep both databases read-only |
 | **Ollama drops a connection** | Retry, as in T2 |
 

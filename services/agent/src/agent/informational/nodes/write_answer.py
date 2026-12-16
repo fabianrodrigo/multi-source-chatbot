@@ -58,7 +58,7 @@ def _describe(facts: Facts) -> str:
     if facts["error"]:
         return "The knowledge graph could not be checked."
     if not facts["rows"]:
-        return "The query found nothing."
+        return "The graph was checked and has nothing related to the question."
     note = "\nThere are more rows that are not shown." if facts["truncated"] else ""
     rows = json.dumps(facts["rows"], ensure_ascii=False, default=str)
     return f"Query: {facts['query']}\nResult: {rows}{note}"

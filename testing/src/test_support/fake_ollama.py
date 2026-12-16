@@ -40,6 +40,7 @@ class FakeOllama:
                     return
                 if self.path == "/api/chat":
                     fake.chats.append(body["messages"])
+                    fake.chat_options.append(body["options"])
                     message = {"role": "assistant", "content": fake.answer(body["messages"])}
                     self.reply(
                         {
@@ -72,6 +73,7 @@ class FakeOllama:
     def reset(self) -> None:
         self.failures = 0  # Number of requests to drop without a response
         self.chats: list[list[Message]] = []  # Messages of every chat request received
+        self.chat_options: list[dict] = []
         self.answer: Callable[[list[Message]], str] = lambda messages: "Imitated answer"
 
     def stop(self) -> None:
