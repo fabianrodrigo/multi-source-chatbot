@@ -78,6 +78,8 @@ T1 → T2 → T3 and T4 (in parallel) → T5 → T6 → T7
 
 ## T3. Build the informational subgraph
 
+**Detailed plan:** [t3-informational-subgraph.md](./t3-informational-subgraph.md)
+
 **Depends on:** T2
 
 - [ ] Implement the Chroma retriever
