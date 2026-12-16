@@ -135,16 +135,37 @@ All fictional, in English, in `data/`:
 ├── services/knowledge-api/
 │   ├── pyproject.toml
 │   ├── src/knowledge_api/
-│   │   ├── main.py           # application and endpoints
-│   │   ├── config.py         # settings from the root .env
-│   │   ├── models.py         # request, response and graph types
-│   │   ├── graph_store.py    # Neo4j
-│   │   ├── vector_store.py   # splitting, embeddings and Chroma
-│   │   └── sources.py        # keeps both databases in sync
-│   └── tests/
-├── data/                     # sample documents and facts
+│   │   ├── main.py               # creates the application and registers the endpoints
+│   │   ├── config.py             # settings from the root .env
+│   │   ├── api/                  # HTTP endpoints
+│   │   │   ├── sources.py
+│   │   │   ├── entities.py
+│   │   │   ├── relationships.py
+│   │   │   ├── graph.py
+│   │   │   └── health.py
+│   │   ├── models/               # data types and validation
+│   │   │   ├── graph.py          # entity and relationship types
+│   │   │   └── source.py         # source requests and responses
+│   │   ├── services/             # logic that combines both stores
+│   │   │   └── source_service.py
+│   │   └── stores/               # database access
+│   │       ├── graph_store.py    # Neo4j
+│   │       └── vector_store.py   # splitting, embeddings and Chroma
+│   └── tests/                    # same folders as src/knowledge_api
+├── data/                         # sample documents and facts
 └── scripts/seed.py
 ```
+
+Each folder has one responsibility:
+
+| Folder | Does | Does not |
+|---|---|---|
+| `api/` | Receives requests and returns responses and HTTP errors | Query the databases directly |
+| `services/` | Keeps both databases in sync when a source changes | Know about HTTP |
+| `stores/` | Reads and writes one database each | Know about the other database |
+| `models/` | Defines the data and its validation | Depend on the other folders |
+
+Calls go in one direction: `api` → `services` → `stores`. Operations that only use Neo4j, such as entities, relationships and the graph, go from `api` to `stores`, because a service would add nothing.
 
 ## Implementation steps
 
