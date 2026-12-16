@@ -59,9 +59,11 @@ T1 → T2 → T3 and T4 (in parallel) → T5 → T6 → T7
 
 ## T2. Build the Knowledge API (`:8001`)
 
+**Detailed plan:** [t2-knowledge-api.md](./t2-knowledge-api.md)
+
 **Depends on:** T1
 
-- [ ] Define the graph schema: contractor, skill, project, client
+- [ ] Define the graph schema: contractor, skill, project, client, incident
 - [ ] Implement ingestion
   - Chunk, embed with `bge-m3` and load text into Chroma, using cosine distance
   - Load entities and relationships into Neo4j, received as structured JSON alongside the source
