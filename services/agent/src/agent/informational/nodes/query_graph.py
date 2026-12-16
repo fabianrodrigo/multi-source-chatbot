@@ -2,8 +2,9 @@ from collections.abc import Callable
 from datetime import date
 
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
-from pydantic import BaseModel, ValidationError
+from pydantic import BaseModel
 
+from agent.errors import IncompleteReplyError
 from agent.informational.prompts import FIX_QUERY, WRITE_QUERY
 from agent.informational.state import Facts, Question
 from agent.informational.stores.graph_reader import GraphReader, QueryError
@@ -32,17 +33,19 @@ class QueryGraph:
         messages = [SystemMessage(prompt), HumanMessage(state["question"])]
         query = ""
         for _ in range(ATTEMPTS):
-            reply = self._model.ask(messages, schema=GraphQuery.model_json_schema())
             try:
-                query = GraphQuery.model_validate_json(reply).query
+                reply = self._model.ask(messages, GraphQuery)
+                query = reply.query
                 rows, truncated = self._graph.run(query, MAX_ROWS)
-            except ValidationError:
-                # The reply reached the length limit, so its JSON is incomplete.
+            except IncompleteReplyError:
                 error = "The query is too long"
                 messages.append(HumanMessage(FIX_QUERY.format(error=error)))
             except QueryError as rejected:
                 error = str(rejected)
-                messages += [AIMessage(reply), HumanMessage(FIX_QUERY.format(error=error))]
+                messages += [
+                    AIMessage(reply.model_dump_json()),
+                    HumanMessage(FIX_QUERY.format(error=error)),
+                ]
             else:
                 return {"facts": Facts(query=query, rows=rows, truncated=truncated, error=None)}
         return {"facts": Facts(query=query, rows=[], truncated=False, error=error)}

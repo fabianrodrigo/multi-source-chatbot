@@ -4,6 +4,7 @@ from collections.abc import Callable
 from datetime import date
 
 from langchain_core.messages import HumanMessage, SystemMessage
+from pydantic import BaseModel
 
 from agent.informational.prompts import WRITE_ANSWER
 from agent.informational.state import CitedSource, Facts, State
@@ -11,6 +12,13 @@ from agent.llm import LanguageModel
 
 # Also accepts several numbers together, such as [1, 2]
 CITATION = re.compile(r"\[(\d+(?:\s*,\s*\d+)*)\]")
+
+
+class CheckedAnswer(BaseModel):
+    """The model writes the checks first, so its answer follows from them."""
+
+    checks: list[str]
+    answer: str
 
 
 class WriteAnswer:
@@ -24,15 +32,18 @@ class WriteAnswer:
             f'<source number="{source["number"]}" title="{source["title"]}">\n{content}\n</source>'
             for source, content in zip(sources, contents, strict=True)
         ]
-        answer = self._model.ask(
+        reply = self._model.ask(
             [
                 SystemMessage(WRITE_ANSWER.format(today=self._today().isoformat())),
                 HumanMessage("\n\n".join([*blocks, f"Question: {state['question']}"])),
-            ]
-        ).strip()
+            ],
+            CheckedAnswer,
+        )
+        answer = reply.answer.strip()
         cited = {int(number) for group in CITATION.findall(answer) for number in group.split(",")}
         # Only retrieved sources are listed, even if the model cites a number that does not exist.
         return {
+            "checks": reply.checks,
             "answer": answer,
             "sources": [source for source in sources if source["number"] in cited],
         }

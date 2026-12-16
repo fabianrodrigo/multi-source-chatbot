@@ -1,15 +1,14 @@
-from typing import Any
-
 import httpx
 from langchain_core.messages import BaseMessage
 from langchain_ollama import ChatOllama
+from pydantic import BaseModel, ValidationError
 
 from agent.config import Settings
-from agent.errors import DependencyError
+from agent.errors import DependencyError, IncompleteReplyError
 
 TIMEOUT = 300
 # Without a limit, the model can repeat itself forever. Normal replies use less than half.
-MAX_REPLY_TOKENS = 1000
+MAX_REPLY_TOKENS = 2000
 
 
 class LanguageModel:
@@ -25,10 +24,14 @@ class LanguageModel:
             client_kwargs={"timeout": TIMEOUT},
         )
 
-    def ask(self, messages: list[BaseMessage], schema: dict[str, Any] | None = None) -> str:
-        """Return the reply, which is JSON if a JSON schema is given."""
-        options = {"format": schema} if schema else {}
+    def ask[Reply: BaseModel](self, messages: list[BaseMessage], reply_type: type[Reply]) -> Reply:
+        """Return the reply in the format of a Pydantic model."""
         try:
-            return self._model.invoke(messages, **options).text
+            reply = self._model.invoke(messages, format=reply_type.model_json_schema()).text
         except (ConnectionError, httpx.TransportError) as error:
             raise DependencyError(f"Ollama is unavailable ({type(error).__name__})") from error
+        try:
+            return reply_type.model_validate_json(reply)
+        except ValidationError as error:
+            # The format is guaranteed unless the length limit cuts the reply.
+            raise IncompleteReplyError("The model's reply was too long") from error

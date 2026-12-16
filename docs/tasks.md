@@ -85,7 +85,7 @@ T1 → T2 → T3 and T4 (in parallel) → T5 → T6 → T7
 - [x] Implement the Chroma retriever
 - [x] Implement read-only Neo4j queries
 - [x] Build the LangGraph flow: run RAG and KG in parallel, then synthesize an answer with sources
-- [ ] Pass the evaluation with the real Qwen
+- [x] Pass the evaluation with the real Qwen
 
 **Done when:** it answers a question that needs data from both.
 

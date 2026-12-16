@@ -67,7 +67,7 @@ def test_an_incomplete_query_is_requested_again(ask, script):
 def test_the_length_of_every_reply_is_limited(ask, script):
     ask("Who has the Welding skill?")
 
-    assert [options["num_predict"] for options in script.ollama.chat_options] == [1000, 1000]
+    assert [options["num_predict"] for options in script.ollama.chat_options] == [2000, 2000]
 
 
 @pytest.mark.parametrize(
@@ -138,6 +138,14 @@ def test_an_unavailable_model_returns_a_clear_error(ask, script):
 
     assert error["error"] == "DependencyError"
     assert "Ollama is unavailable" in error["message"]
+
+
+def test_an_incomplete_answer_returns_a_clear_error(ask, script):
+    script.answer = script.INCOMPLETE
+
+    error = ask("Who has the Welding skill?")["__error__"]
+
+    assert error == {"error": "IncompleteReplyError", "message": "The model's reply was too long"}
 
 
 def test_a_missing_question_is_an_error(api):

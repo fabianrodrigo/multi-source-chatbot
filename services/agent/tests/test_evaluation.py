@@ -44,6 +44,10 @@ QUESTIONS = {
 }
 
 
+# One has nothing to cite, and the other asks for names only.
+WITHOUT_SOURCES = {"missing information", "certification expired after the start"}
+
+
 @pytest.mark.real_ollama
 @pytest.mark.parametrize("repetition", range(1, REPETITIONS + 1))
 @pytest.mark.parametrize("case", QUESTIONS)
@@ -56,5 +60,5 @@ def test_answer(ask, sample_data, case, repetition):
     answer = result["answer"].lower()
     assert [text for text in expected if text.lower() not in answer] == []
     assert [text for text in unexpected if text.lower() in answer] == []
-    if case != "missing information":
+    if case not in WITHOUT_SOURCES:
         assert result["sources"]

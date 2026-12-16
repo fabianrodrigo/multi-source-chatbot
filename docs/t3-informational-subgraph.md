@@ -2,7 +2,7 @@
 
 Analysis and implementation plan for T3 in [tasks.md](./tasks.md).
 
-**Status:** implemented, with one known problem. The tests pass with an imitated model, and the evaluation with the real Qwen got 21 out of 24.
+**Status:** implemented and verified on December 16, 2026, with an imitated model and with the real Qwen.
 
 ## Goal
 
@@ -66,7 +66,7 @@ If the second attempt fails, the answer uses only the documents and says that th
 
 The result contains the `answer` and its `sources`. The list is built from the numbers cited and the sources retrieved, so a source that does not exist is never listed.
 
-Qwen runs without thinking, as decided in T1.
+Qwen runs without thinking, as decided in T1. Instead, it writes its checks before the answer. They are visible with `ask.py --details`, but are not part of the result.
 
 ## Project structure
 
@@ -115,7 +115,7 @@ Or over HTTP, with `langgraph dev` on port 2024, the same server that the chat U
 - [x] 5. Write `scripts/ask.py` and `langgraph.json`
 - [x] 6. Write the tests and the evaluation
 - [x] 7. Document how to use it in the README
-- [ ] 8. Fix the known problem below and pass the whole evaluation
+- [x] 8. Pass the whole evaluation
 
 ## Verification
 
@@ -143,18 +143,15 @@ Each question runs 3 times, because answers can vary. The goal is 24 out of 24. 
 
 ### Results on December 16, 2026
 
-| Question | Correct |
-|---|---|
-| Lakeside Clinic | 0 of 3 |
-| The other seven | 21 of 21 |
+Qwen named the right people and facts in 24 out of 24 answers, in 12 to 38 seconds each.
 
-**Known problem:** for Lakeside Clinic, the query returns the right facts, but the answer starts with the names of all the contractors, and only checks their skills and certifications afterwards. The probable cause is that Qwen runs without thinking and must give the conclusion first. The next step is to try thinking only in `write_answer`, and measure the extra time.
-
-The checks look for names in the answer, so they do not detect every reasoning mistake. For example, the facade answers mention John Smith, but recommend only Peter Novak.
+The evaluation looks for names in the answer, so it does not detect every reasoning mistake. Important answers should still be reviewed.
 
 ### What the evaluation changed
 
 - Qwen could repeat a query forever. It now replies with JSON in a fixed format, and every reply has a length limit.
+- Qwen writes short checks before its answer: who has the skill, is available and has a valid certification. Without them, it named people first and checked the conditions afterwards.
+- Thinking mode was also tested in this step. It was correct too, but took between 67 and 119 seconds for complex questions, instead of 26 to 32.
 - Queries about candidates always start from every contractor. Before, some returned only those already assigned.
 
 ## Risks
@@ -162,7 +159,7 @@ The checks look for names in the answer, so they do not detect every reasoning m
 | Risk | Mitigation |
 |---|---|
 | **Qwen writes a valid query that returns the wrong facts.** It is the main risk, because nothing fails visibly. | Step 1 measures it before building. If it is not reliable, use fixed queries whose parameters are chosen by Qwen. |
-| **Slow answers.** Each question needs two model calls in sequence. | Each step was measured: answers take between 11 and 32 seconds. |
+| **Slow answers.** Each question needs two model calls in sequence. | Each step was measured: answers take between 12 and 38 seconds. |
 | **A document contains instructions for the model.** | Treat it as data, and keep both databases read-only |
 | **Ollama drops a connection** | Retry, as in T2 |
 

@@ -33,3 +33,4 @@ class Answer(TypedDict):
 class State(Question, Answer):
     passages: list[Passage]
     facts: Facts
+    checks: list[str]  # Notes of the model before answering
