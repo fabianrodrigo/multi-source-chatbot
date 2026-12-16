@@ -82,5 +82,6 @@ without tables or headings. Do not explain why each discarded person was discard
 Reply with JSON with two fields:
 - "checks": short notes for yourself, written before answering. If the question is about who can \
 do something, take each person who has the needed skill, and note whether they are available, \
-whether their certification has expired, and any limit in the rules. Skip the people without the skill.
+whether their certification has expired, and any limit in the rules. Skip the people \
+without the skill.
 - "answer": the final answer, which must follow from the checks."""
